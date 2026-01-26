@@ -28,6 +28,7 @@ public class MyProjects {
     @Type(JsonType.class)
     @Column(columnDefinition = "jsonb")
     private FormStructure formData;
+    //teste
 
     //MUITOS PROJETOS PERTENCEM A UM UNICO TIPO DE PI
     @ManyToOne(fetch = FetchType.LAZY)
