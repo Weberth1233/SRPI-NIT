@@ -17,6 +17,10 @@ public class UserService {
             //Diz para o endereço quem é o dono dele
             user.getAddress().setUser(user);
         }
+        //Todos os usuarios cadastrados vão iniciar com a Role USER
+        if(user.getRole() == null){
+            user.setRole("USER");
+        }
         return repository.save(user);
     }
 }
