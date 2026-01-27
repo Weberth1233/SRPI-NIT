@@ -7,6 +7,8 @@ import lombok.Setter;
 import org.springframework.data.annotation.CreatedDate;
 import org.springframework.data.annotation.LastModifiedDate;
 import org.springframework.data.jpa.domain.support.AuditingEntityListener;
+
+import java.time.LocalDate;
 import java.time.LocalDateTime;
 import java.util.List;
 
@@ -32,7 +34,7 @@ public class User {
     private String phoneNumber;
 
     @Column(name = "birth_date")
-    private Data birthDate;
+    private LocalDate birthDate;
 
     private String profession;
 
@@ -40,6 +42,7 @@ public class User {
     private String fullName;
 
     private String role;
+
     @Column(name = "is_enabled")
     private Boolean isEnabled;
 
