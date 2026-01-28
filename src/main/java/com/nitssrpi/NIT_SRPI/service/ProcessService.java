@@ -21,23 +21,30 @@ public class ProcessService {
 
     @Transactional
     public Process salvar(Process process) {
-//        //Vai procurar pelo tipo de propriedade intelectual e adicionar ao processo esses documentos necessários
-//        IpTypes type = ipTypesRepository.findById(process.getIpType().getId()).orElseThrow(() -> new RuntimeException("Tipo de PI não encontrado!"));
-//        process.setIpType(type);
-
-        if (process.getIpType().getRequiredDocuments() != null) {
-            for (IpTypeDocument docModelo : process.getIpType().getRequiredDocuments()) {
+        // 1. IMPORTANTE: Buscar o tipo de PI completo no banco para ter acesso à lista de documentos (RequiredDocuments)
+        IpTypes type = ipTypesRepository.findById(process.getIpType().getId())
+                .orElseThrow(() -> new RuntimeException("Tipo de PI não encontrado!"));
+        // Vinculamos o objeto "vivo" do banco ao processo
+        process.setIpType(type);
+        // 2. Agora o loop vai funcionar porque o 'type' carregou os documentos
+        if (type.getRequiredDocuments() != null && !type.getRequiredDocuments().isEmpty()) {
+            for (IpTypeDocument docModelo : type.getRequiredDocuments()) {
                 Attachment novoAnexo = new Attachment();
-                novoAnexo.setDisplayName(docModelo.getDisplayName()); // Nome amigável (ex: Termo de Cessão)
-                novoAnexo.setTemplateFilePath(docModelo.getTemplateFilePath()); // O PDF em branco
+                novoAnexo.setDisplayName(docModelo.getDisplayName());
+                // Aqui acontece a cópia que você perguntou: igualamos os caminhos!
+                novoAnexo.setTemplateFilePath(docModelo.getTemplateFilePath());
                 novoAnexo.setStatus("PENDING");
-                novoAnexo.setProcess(process); // Vincula ao processo que está sendo criado
+                novoAnexo.setProcess(process);
+                // Adicionamos na lista do processo
                 process.getAttachments().add(novoAnexo);
             }
         }
         process.setStatus(StatusProcess.EM_ANDAMENTO);
+        // 3. Ao salvar o processo, o JPA salvará os Attachments automaticamente
+        // (se você tiver o CascadeType.ALL ou PERSIST no mapeamento da lista de attachments)
         return repository.save(process);
-        }
+    }
+
     public List<Process> getAllProcess() {
         return repository.findAll();
     }
