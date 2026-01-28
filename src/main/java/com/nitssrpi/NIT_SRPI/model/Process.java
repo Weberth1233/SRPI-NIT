@@ -9,6 +9,7 @@ import org.springframework.data.annotation.CreatedDate;
 import org.springframework.data.jpa.domain.support.AuditingEntityListener;
 
 import java.time.LocalDateTime;
+import java.util.ArrayList;
 import java.util.List;
 import java.util.Map;
 
@@ -50,9 +51,13 @@ public class Process {
             joinColumns = @JoinColumn(name = "process_id"),
             inverseJoinColumns = @JoinColumn(name = "user_id")
     )
-    private List<User> authors;
+    private List<User> authors = new ArrayList<>();
     // Um projeto pode ter vários anexos
     // CascadeType.ALL garante que ao deletar o projeto, os registros de anexos sumam
     @OneToMany(mappedBy = "process", cascade = CascadeType.ALL, orphanRemoval = true)
-    private List<Attachment> attachments;
+    private List<Attachment> attachments = new ArrayList<>();
+
+    @ManyToOne
+    @JoinColumn(name = "creator_id", nullable = false) // Mapeia a coluna que o banco está reclamando
+    private User creator;
 }

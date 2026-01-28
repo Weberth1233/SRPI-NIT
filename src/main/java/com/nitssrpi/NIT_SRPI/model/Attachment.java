@@ -15,7 +15,7 @@ public class Attachment {
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long id;
     @Column(name = "display_name")
-    private String displayNome;
+    private String displayName;
     @Column(name = "template_file_path")
     private String templateFilePath;
     @Column(name = "signed_file_path")
